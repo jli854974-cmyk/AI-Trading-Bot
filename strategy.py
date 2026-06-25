@@ -1,20 +1,10 @@
-def signal(df):
+from decision_engine import make_decision
 
-    last = df.iloc[-1]
 
-    if (
-        last["EMA20"] > last["EMA50"]
-        and last["MACD"] > last["Signal"]
-        and last["RSI"] > 55
-    ):
-        return "🟢 做多"
+def signal(df, support, resistance):
 
-    elif (
-        last["EMA20"] < last["EMA50"]
-        and last["MACD"] < last["Signal"]
-        and last["RSI"] < 45
-    ):
-        return "🔴 做空"
-
-    else:
-        return "🟡 觀望"
+    return make_decision(
+        df,
+        support,
+        resistance
+)

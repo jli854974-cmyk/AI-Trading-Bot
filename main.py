@@ -8,7 +8,11 @@ df = prepare_dataframe(klines)
 
 print(df[["close", "EMA20", "EMA50", "RSI", "MACD", "Signal"]].tail())
 
-print("\nAI 建議：", signal(df))
+ai = signal(df)
 
-from dashboard import run_dashboard
-run_dashboard(df, signal(df))
+print("\nAI 建議：", ai["action"])
+print("信心：", ai["confidence"], "%")
+
+print("\n分析：")
+for reason in ai["reasons"]:
+    print("-", reason)
